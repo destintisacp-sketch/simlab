@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <title>SIMLAB - Aplikasi Manajemen Laboratorium Terpadu | PKM-PI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:Inter,sans-serif;background:#080d18}
+    ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#0f172a}::-webkit-scrollbar-thumb{background:#334155;border-radius:99px}
+    *{box-sizing:border-box}body{margin:0;color:#f1f5f9;background:#080d18}
+    header{position:sticky;top:0;z-index:40;border-bottom:1px solid #1e293b;background:rgba(2,6,23,.96);backdrop-filter:blur(12px)}
+    header>div,.mx-auto{margin-left:auto;margin-right:auto}.max-w-7xl{max-width:1680px}.max-w-3xl{max-width:768px}
+    .px-4{padding-left:16px;padding-right:16px}.py-3{padding-top:12px;padding-bottom:12px}.pt-5{padding-top:20px}.py-5{padding-top:20px;padding-bottom:20px}.p-3{padding:12px}.p-4{padding:16px}.p-5{padding:20px}.p-6{padding:24px}.px-3{padding-left:12px;padding-right:12px}.py-2{padding-top:8px;padding-bottom:8px}.py-2\.5{padding-top:10px;padding-bottom:10px}.py-1{padding-top:4px;padding-bottom:4px}
+    .flex{display:flex}.grid{display:grid}.hidden{display:none!important}.h-11{height:44px}.w-11{width:44px}.h-fit{height:max-content}.w-full{width:100%}.min-w-0{min-width:0}.shrink-0{flex-shrink:0}.max-w-2xl{max-width:672px}
+    .items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.gap-2{gap:8px}.gap-3{gap:12px}.gap-5{gap:20px}.space-y-5>*+*{margin-top:20px}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}
+    .rounded-xl{border-radius:12px}.rounded-2xl{border-radius:16px}.rounded-3xl{border-radius:24px}.rounded-full{border-radius:999px}
+    .border{border:1px solid #334155}.border-b{border-bottom:1px solid #1e293b}.border-slate-800{border-color:#1e293b}.border-slate-700{border-color:#334155}.border-teal-400\/30{border-color:rgba(45,212,191,.3)}.border-amber-400\/50{border-color:rgba(251,191,36,.5)}.border-rose-500\/30{border-color:rgba(244,63,94,.3)}
+    .bg-slate-950{background:#020617}.bg-slate-900{background:#0f172a}.bg-slate-800{background:#1e293b}.bg-teal-400{background:#2dd4bf}.bg-teal-400\/10{background:rgba(45,212,191,.10)}.bg-rose-950\/30{background:rgba(76,5,25,.35)}.bg-rose-500\/10{background:rgba(244,63,94,.10)}
+    .text-white{color:#fff}.text-slate-100{color:#f1f5f9}.text-slate-300{color:#cbd5e1}.text-slate-400{color:#94a3b8}.text-slate-950{color:#020617}.text-teal-300{color:#5eead4}.text-emerald-300{color:#6ee7b7}.text-amber-300{color:#fcd34d}.text-sky-300{color:#7dd3fc}.text-rose-300{color:#fda4af}.text-rose-100\/90{color:rgba(255,228,230,.9)}
+    .text-[10px]{font-size:10px}.text-[11px]{font-size:11px}.text-xs{font-size:12px}.text-sm{font-size:14px}.text-lg{font-size:18px}.text-xl{font-size:20px}.text-2xl{font-size:24px}.text-3xl{font-size:30px}.font-semibold{font-weight:600}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-mono{font-family:ui-monospace,monospace}
+    .mt-1{margin-top:4px}.mt-2{margin-top:8px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}.mt-5{margin-top:20px}.mt-6{margin-top:24px}.mb-5{margin-bottom:20px}.pb-1{padding-bottom:4px}
+    .cursor-pointer{cursor:pointer}.text-left{text-align:left}.text-center{text-align:center}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.leading-6{line-height:24px}.leading-7{line-height:28px}
+    select,input,textarea,button{font:inherit}.select{outline:none}select,input,textarea{color:#fff}.bg-gradient-to-br{background:linear-gradient(135deg,#0f172a,#042f2e)}.bg-gradient-to-r{background:linear-gradient(90deg,#2dd4bf,#34d399)}
+    .nav-btn{cursor:pointer}.tab-view{display:block}.tab-view.hidden{display:none}
+    header select{max-width:220px;border:1px solid #334155;border-radius:12px;background:#0f172a;color:#fff;padding:8px 12px;font-size:12px;font-weight:600}
+    main section>div{min-height:1px}
+    table{border-collapse:collapse}th{font-size:11px;text-transform:uppercase}tr.border-t{border-top:1px solid #1e293b}
+    button{cursor:pointer}.max-w-full{max-width:100%}
+    @media(min-width:640px){.sm\:inline{display:inline}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}}
+    @media(min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(min-width:1024px){.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:col-span-8{grid-column:span 8}.lg\:col-span-7{grid-column:span 7}.lg\:col-span-5{grid-column:span 5}.lg\:col-span-4{grid-column:span 4}}
+    @media(max-width:639px){.hidden{display:none!important}header>div{align-items:flex-start}header select{max-width:180px}.text-3xl{font-size:26px}}
+    .grid.gap-5{display:grid}.h-72{height:288px}.backdrop-blur{backdrop-filter:blur(12px)}.flex-wrap{flex-wrap:wrap}.bg-slate-900\/95{background:rgba(15,23,42,.95)}.accent-teal-500{accent-color:#2dd4bf}
+    .login-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(2,6,23,.94);backdrop-filter:blur(10px)}
+    .login-card{width:100%;max-width:440px;border:1px solid #1e293b;border-radius:24px;background:#0f172a;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+    .login-input{width:100%;border:1px solid #334155;border-radius:12px;background:#020617;color:white;padding:11px 13px;font-size:14px;outline:none}
+    .login-input:focus{border-color:#2dd4bf;box-shadow:0 0 0 2px rgba(45,212,191,.2)}
+    .login-input.has-icon{padding-left:42px}
+    .login-name-input{text-transform:uppercase}
+    .input-icon-wrap{position:relative}
+    .input-icon{position:absolute;left:14px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:#94a3b8;pointer-events:none}
+    .logo-mark{border:1px solid rgba(236,254,255,.24);background:linear-gradient(135deg,#2dd4bf,#34d399);box-shadow:0 0 14px rgba(45,212,191,.22)}
+    .camera-preview{display:block;width:100%;height:auto;min-height:220px;max-height:600px;aspect-ratio:3/2;object-fit:contain;border-radius:12px;background:#0f172a}
+    .camera-controls{display:flex;flex-wrap:wrap;gap:8px}
+    .camera-controls button,.camera-controls label{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #334155;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer}
+    .camera-controls .camera-open{background:#1e3a5f;color:#7dd3fc;border-color:#075985}
+    .camera-controls .camera-capture{background:#2dd4bf;color:#020617;border-color:#2dd4bf}
+    .camera-controls .camera-close,.camera-controls .camera-upload{background:#1e293b;color:#cbd5e1}
+    #cameraStatus{min-height:20px;margin-top:8px;color:#94a3b8;font-size:12px}
+    .vision-layout{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:start}
+    .vision-panel{min-width:0;border:1px solid #1e293b;border-radius:30px;background:#0f172a;padding:32px}
+    .vision-title{margin:0 0 24px;font-size:28px;line-height:1.2;font-weight:800;color:#f8fafc}
+    .vision-preview-card,.threshold-panel,.colony-result-card,.accuracy-panel,.concentration-card{border:1px solid #1e293b;border-radius:20px;background:#020617}
+    .vision-preview-card{padding:22px}
+    .vision-preview-wrap{position:relative;overflow:hidden;border-radius:14px}
+    .roi-circle{position:absolute;top:50%;left:50%;width:min(70%,390px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px dashed rgba(94,234,212,.8);border-radius:50%;pointer-events:none}
+    .roi-circle span{position:absolute;top:8px;left:50%;transform:translateX(-50%);border-radius:5px;background:rgba(15,23,42,.92);padding:4px 8px;color:#5eead4;font:12px ui-monospace,monospace;white-space:nowrap}
+    .vision-helper{max-width:560px;margin:18px auto;color:#94a3b8;font-size:15px;line-height:1.6;text-align:center}
+    .vision-helper b{color:#7dd3fc}
+    .density-options{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .density-pill{border:1px solid #334155;border-radius:14px;background:#1e293b;color:#cbd5e1;padding:10px 16px;font-weight:700;cursor:pointer}
+    .density-pill.active{border-color:#5eead4;background:#52b9a6;color:#020617}
+    .threshold-panel{margin-top:22px;padding:22px}
+    .threshold-heading,.accuracy-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .threshold-heading span,.accuracy-heading span{border-radius:6px;background:#0f172a;padding:5px 10px;color:#5eead4;font-weight:800}
+    #thresholdRange{width:100%;margin:24px 0 18px;accent-color:#5eead4}
+    .vision-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .vision-actions button{border:1px solid #334155;border-radius:12px;background:#1e293b;color:#cbd5e1;padding:12px 8px;font-weight:700;cursor:pointer}
+    .vision-actions .vision-action-auto{border-color:#52b9a6;background:#52b9a6;color:#020617}
+    .vision-actions button.active{border-color:#38bdf8;color:#7dd3fc}
+    .vision-camera-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}
+    .vision-camera-controls .camera-open{min-height:58px}
+    .vision-camera-controls .camera-scan{border-color:#52b9a6;background:linear-gradient(90deg,#52b9a6,#6bd3a6);color:#020617}
+    .vision-results{display:grid;gap:20px}
+    .colony-result-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 22px}
+    .colony-result-card p{margin:0 0 6px;color:#94a3b8;font-size:14px;letter-spacing:.06em}
+    .colony-result-card span{color:#64748b;font-size:14px}
+    .colony-result-value{text-align:right}
+    .colony-result-value b{display:block;color:#5eead4;font-size:36px;line-height:1}
+    .colony-result-value span{display:block;margin-top:8px;color:#94a3b8}
+    .vision-warning{border:1px solid rgba(251,191,36,.35);border-radius:16px;background:rgba(251,191,36,.08);padding:16px;color:#fcd34d;font-size:14px;line-height:1.7}
+    .accuracy-panel{border-color:#075985;padding:18px}
+    .accuracy-heading{margin-bottom:14px;color:#7dd3fc}
+    .accuracy-heading span{color:#7dd3fc;background:#0f172a;white-space:nowrap}
+    .accuracy-panel>label,.vision-field-label{display:block;margin:12px 0 7px;color:#cbd5e1;font-size:14px;font-weight:600}
+    .accuracy-input-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .accuracy-input-row input,.vision-field{width:100%;min-width:0;border:1px solid #334155;border-radius:12px;background:#020617;color:#f8fafc;padding:12px 14px;font-size:14px}
+    .accuracy-input-row input{max-width:300px;background:#111827}
+    .accuracy-input-row p{margin:0;color:#94a3b8;text-align:right;line-height:1.7;white-space:nowrap}
+    .vision-field{display:block}
+    .vision-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .concentration-card{border-color:rgba(45,212,191,.35);background:rgba(45,212,191,.08);padding:18px}
+    .concentration-card b{color:#5eead4;font-size:16px}
+    .concentration-card p{margin:14px 0 0;color:#94a3b8;font:13px ui-monospace,monospace}
+    .vision-save-button{width:100%;margin-top:4px;border:1px solid #334155;border-radius:14px;background:#1e293b;color:#f8fafc;padding:16px;font-size:15px;font-weight:800;cursor:pointer}
+    @media(max-width:1023px){.vision-layout{grid-template-columns:1fr}}
+    @media(max-width:639px){.vision-panel{padding:18px}.vision-title{font-size:23px}.vision-preview-card,.threshold-panel{padding:14px}.vision-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.vision-camera-controls{grid-template-columns:1fr}.vision-field-grid{grid-template-columns:1fr}.accuracy-input-row{align-items:flex-start;flex-direction:column}.accuracy-input-row p{text-align:left}}
+    .login-button{width:100%;border:0;border-radius:12px;background:linear-gradient(90deg,#2dd4bf,#34d399);color:#020617;padding:12px;font-weight:800;cursor:pointer}
+    .login-error{color:#fda4af;font-size:12px;min-height:16px}
+    .account-button{border:1px solid #334155;border-radius:10px;background:#0f172a;color:#cbd5e1;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer}
+    .hidden{display:none!important}
+    .stepper{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px;border:1px solid #1e293b;border-radius:16px;background:#0f172a;padding:12px 16px}
+    .stepper-items{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+    .step-pill{border-radius:8px;background:#1e293b;color:#94a3b8;padding:6px 10px;font-size:11px;font-weight:600}
+    .step-pill:not(:last-child)::after{content:"›";margin-left:16px;color:#475569;font-size:20px;vertical-align:-2px}
+    .step-pill.done{border:1px solid rgba(16,185,129,.3);background:rgba(16,185,129,.12);color:#6ee7b7;font-weight:700}
+    .app-header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px}
+    .app-brand{display:flex;min-width:0;align-items:center;gap:12px}
+    #userLabel{margin:0}
+    .brand-title{display:flex;align-items:center;gap:8px}
+    .header-nav{display:flex;align-items:center;gap:4px;padding:5px;border:1px solid #1e293b;border-radius:20px;background:#020617}
+    .header-logo-mark{width:56px;height:56px}
+    .header-nav-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;background:transparent;color:#cbd5e1;padding:12px 16px;font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer}
+    .header-nav-btn svg{width:18px;height:18px;flex-shrink:0}
+    .header-nav-btn.active{background:#52b9a6;color:#020617;font-weight:800}
+    .header-controls{display:flex;align-items:center;justify-self:end;gap:8px}
+    .header-controls .account-button{display:grid;width:44px;height:44px;place-items:center;padding:0}
+    .header-controls .account-button svg{width:19px;height:19px}
+    .logbook-owner{margin-top:8px;color:#94a3b8;font-size:12px}
+    @media(max-width:1100px){.app-header-inner{grid-template-columns:minmax(0,1fr) auto}.header-nav{grid-column:1/-1;grid-row:2;justify-self:center;max-width:100%;overflow-x:auto}.header-controls{grid-column:2;grid-row:1}}
+    @media(max-width:639px){.header-nav-btn{padding:10px 12px;font-size:12px}.app-header-inner{gap:10px}.brand-title{flex-wrap:wrap}.header-controls select{max-width:150px!important}.dashboard-main-grid>div:first-child,.dashboard-main-grid aside>div{padding:20px}#dashboard .text-3xl{font-size:30px}#dashboard #dashboardDesc{font-size:16px}.prototype-notice{font-size:14px}}
+    .dashboard-main-grid{display:grid;grid-template-columns:1fr;gap:28px}
+    .dashboard-main-grid>div:first-child{padding:32px}
+    .dashboard-main-grid aside>div{padding:28px}
+    .dashboard-shortcuts{display:grid;grid-template-columns:1fr;gap:16px}
+    .dashboard-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .dashboard-course-select{width:100%;border:1px solid #334155;border-radius:12px;background:#0f172a;color:#fff;padding:10px;font-size:12px}
+    .dashboard-shortcut{display:flex;align-items:flex-start;gap:12px;border:1px solid #1e293b;border-radius:16px;background:rgba(15,23,42,.9);padding:14px;text-align:left;transition:border-color .15s,background .15s}
+    .dashboard-shortcut:hover{background:#1e293b;border-color:rgba(45,212,191,.45)}
+    .emergency-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .emergency-actions button{border:1px solid rgba(244,63,94,.3);border-radius:10px;background:#0f172a;color:#fecdd3;padding:12px 8px;font-size:14px;font-weight:700}
+    .emergency-detail{border:1px solid rgba(244,63,94,.2);border-radius:14px;background:#020617;padding:18px;font-size:15px;line-height:1.6;color:#ffe4e6}
+    .stepper{padding:16px 22px;margin-bottom:32px}
+    .step-pill{padding:8px 14px;font-size:14px}
+    .prototype-notice{margin-bottom:32px;font-size:16px;line-height:1.75}
+    #dashboard .text-3xl{font-size:40px;line-height:1.2}
+    #dashboard #dashboardDesc{font-size:19px;line-height:1.55}
+    #dashboard .dashboard-main-grid .text-xs{font-size:15px}
+    #dashboard .dashboard-main-grid .text-sm{font-size:17px}
+    #dashboard .dashboard-shortcut{min-height:120px;padding:20px}
+    #dashboard .dashboard-shortcut b{font-size:18px}
+    #dashboard .dashboard-shortcut small{font-size:15px;line-height:1.5}
+    #dashboard .dashboard-summary p:first-child{font-size:15px}
+    #dashboard .dashboard-summary p+ p{font-size:17px}
+    .bg-amber-400\/10{background:rgba(251,191,36,.1)}.border-amber-400\/50{border-color:rgba(251,191,36,.5)}.text-amber-100{color:#fef3c7}.text-amber-300{color:#fcd34d}.text-rose-200{color:#fecdd3}
+    .block{display:block}.inline-block{display:inline-block}.text-right{text-align:right}.text-left{text-align:left}.font-medium{font-weight:500}.font-mono{font-family:ui-monospace,SFMono-Regular,monospace}.gap-1{gap:4px}
+    @media(min-width:640px){.dashboard-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(min-width:1024px){.dashboard-main-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <div id="loginOverlay" class="login-overlay">
+    <form id="loginForm" class="login-card">
+      <div class="text-center">
+        <div class="logo-mark mx-auto grid h-11 w-11 place-items-center rounded-xl text-white">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M9 3h6M10 3v7.4L4.5 19a1.2 1.2 0 0 0 1 1.9h13a1.2 1.2 0 0 0 1-1.9L14 10.4V3"/><path d="M7 16h10"/></svg>
+        </div>
+        <span class="mt-4 inline-block rounded-full border border-teal-400/30 bg-teal-400/10 px-3 py-1 text-[11px] font-bold text-teal-300">SIMLAB WEB EDITION • PIMNAS • PKM-PI</span>
+        <h1 class="mt-3 text-2xl font-extrabold text-white">SIMLAB <span class="text-teal-300">Web Lab</span></h1>
+        <p class="mt-2 text-xs leading-6 text-slate-400">Masuk dengan NIM dan nama lengkap untuk mengakses Dashboard, Panduan Praktikum 1–11, Protokol Darurat K3, SOP, Computer Vision, dan Logbook. Data tersimpan lokal di perangkat ini; aplikasi belum terhubung ke SIAKAD.</p>
+      </div>
+      <p id="loginError" class="login-error mt-4" role="alert"></p>
+      <label class="mt-3 block text-xs font-semibold text-slate-300" for="loginNim">NIM</label>
+      <div class="input-icon-wrap mt-1">
+        <svg class="input-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16M4 14h16M10 4v16M14 4v16"/></svg>
+        <input id="loginNim" class="login-input has-icon" inputmode="numeric" autocomplete="username" placeholder="240341689124" required>
+      </div>
+      <label class="mt-3 block text-xs font-semibold text-slate-300" for="loginName">Nama Lengkap</label>
+      <div class="input-icon-wrap mt-1">
+        <svg class="input-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>
+        <input id="loginName" class="login-input has-icon login-name-input" autocomplete="name" placeholder="SEPYANO NUGROHO" required>
+      </div>
+      <button class="login-button mt-5 inline-flex items-center justify-center gap-2" type="submit"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>Verifikasi &amp; Masuk SIMLAB</button>
+    </form>
+  </div>
+  <header class="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/95 backdrop-blur">
+    <div class="app-header-inner mx-auto max-w-7xl px-4 py-3">
+      <div class="app-brand">
+        <div class="logo-mark header-logo-mark grid shrink-0 place-items-center rounded-xl text-white">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M9 3h6M10 3v7.4L4.5 19a1.2 1.2 0 0 0 1 1.9h13a1.2 1.2 0 0 0 1-1.9L14 10.4V3"/><path d="M7 16h10"/></svg>
+        </div>
+        <div class="min-w-0">
+          <div class="brand-title"><b class="text-lg">SIMLAB</b><span class="rounded-full border border-teal-400/30 bg-teal-400/10 px-2 py-1 text-[10px] font-bold text-teal-300">PIMNAS • PKM-PI • ON-DEVICE VISION</span></div>
+          <p id="userLabel" class="truncate text-xs text-slate-400">Belum masuk</p>
+        </div>
+      </div>
+      <nav class="header-nav" aria-label="Navigasi utama">
+        <button class="header-nav-btn active" data-tab="dashboard" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Dasbor</button>
+        <button class="header-nav-btn" data-tab="guide"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20"/></svg>Cara Kerja</button>
+        <button class="header-nav-btn" data-tab="logbook"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H5a2 2 0 0 0-2 2v13h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"/><rect x="8" y="3" width="8" height="5" rx="1"/><path d="m8 14 2 2 5-5"/></svg>Logbook</button>
+      </nav>
+      <div class="header-controls">
+      <select id="courseSelect" onchange="applyCourse(this.value)" class="max-w-[220px] rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-white outline-none focus:ring-2 focus:ring-teal-500">
+        <option value="mikrobiologi">1. Mikrobiologi &amp; Koloni</option>
+        <option value="kimia">2. Kimia Analitik &amp; Titrasi</option>
+        <option value="fisika">3. Fisika &amp; Volume</option>
+        <option value="biologi">4. Biologi &amp; Klorofil</option>
+        <option value="bab1">5. Pengenalan Alat &amp; Bahan</option>
+        <option value="bab2">6. Pembuatan Larutan</option>
+        <option value="bab3">7. Ciri Reaksi &amp; Redoks</option>
+        <option value="bab4">8. Asam-Basa &amp; Penyangga</option>
+        <option value="bab5">9. Titrasi HCl</option>
+        <option value="bab6">10. Esterifikasi &amp; Organik</option>
+        <option value="hewan">11. Praktikum Hewan - Katak &amp; Mencit</option>
+      </select>
+      <button class="account-button" type="button" onclick="openLogin()" aria-label="Ganti akun" title="Ganti akun"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M19 8v6m-3-3h6"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-5">
+    <section id="dashboard" class="tab-view">
+      <div class="stepper">
+        <div class="stepper-items">
+          <span id="stepLogin" class="step-pill">1. Sesi Praktikan</span>
+          <span id="stepSop" class="step-pill">2. SOP Belum Divalidasi</span>
+          <span id="stepVision" class="step-pill">3. Computer Vision Siap</span>
+        </div>
+        <span id="topCourseBadge" class="text-xs font-mono text-teal-300"></span>
+      </div>
+      <div class="prototype-notice mb-5 rounded-2xl border border-amber-400/50 bg-amber-400/10 p-4 text-xs leading-6 text-amber-100">
+        <b>Batas kemampuan prototipe:</b> analisis citra memakai computer vision berbasis aturan dan pengolahan piksel JavaScript yang berjalan di perangkat, bukan model pembelajaran mesin yang telah divalidasi. Hasil wajib diperiksa secara manual dan oleh dosen atau laboran. Akun belum terhubung ke SIAKAD; logbook tersimpan lokal di browser perangkat.
+      </div>
+      <div class="dashboard-main-grid">
+        <div class="rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-900 to-teal-950/30 p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-full border border-teal-400/30 bg-teal-400/10 px-3 py-1 text-xs font-bold text-teal-300">Dashboard Utama SIMLAB</span>
+            <span id="courseBadge" class="rounded-xl border border-slate-800 bg-slate-950 px-3 py-1 text-xs font-mono text-slate-300"></span>
+          </div>
+          <h1 class="mt-5 text-3xl font-extrabold text-white">Halo, <span id="dashboardName" class="text-teal-300">Praktikan</span></h1>
+          <p id="dashboardDesc" class="mt-2 max-w-2xl text-sm leading-7 text-slate-300"></p>
+          <div class="mt-5 rounded-2xl border border-slate-800 bg-slate-950 p-4">
+            <label for="dashCourseSelect" class="block text-xs font-bold text-teal-300">Mata Kuliah Praktikum Aktif</label>
+            <select id="dashCourseSelect" onchange="applyCourse(this.value)" class="dashboard-course-select mt-2"></select>
+            <p id="workflowText" class="mt-3 text-xs leading-6 text-slate-400"></p>
+          </div>
+          <div class="dashboard-shortcuts mt-4">
+            <button onclick="showTab('vision')" class="dashboard-shortcut"><span class="text-lg text-teal-300">◉</span><span><b class="text-sm text-white">Cek Visual (Computer Vision)</b><small class="mt-1 block text-xs text-slate-400">Amati hasil praktikum dan koreksi analisis secara manual.</small></span></button>
+            <button onclick="showTab('guide')" class="dashboard-shortcut"><span class="text-lg text-emerald-300">▤</span><span><b class="text-sm text-white">Cek Prosedur 1–11 &amp; Larutan</b><small class="mt-1 block text-xs text-slate-400">Panduan langkah sesuai mata kuliah praktikum aktif.</small></span></button>
+            <button onclick="showTab('sop')" class="dashboard-shortcut"><span class="text-lg text-amber-300">✓</span><span><b class="text-sm text-white">Cek Parameter SOP</b><small class="mt-1 block text-xs text-slate-400">Checklist K3 dan verifikasi rentang nilai parameter alat.</small></span></button>
+            <button onclick="showTab('logbook')" class="dashboard-shortcut"><span class="text-lg text-sky-300">▦</span><span><b class="text-sm text-white">Cek Rekap Logbook</b><small class="mt-1 block text-xs text-slate-400">Riwayat hasil praktikum, catatan, dan ekspor CSV pribadi.</small></span></button>
+          </div>
+        </div>
+        <aside class="space-y-5">
+          <div class="rounded-3xl border border-rose-500/30 bg-rose-950/30 p-5">
+            <div class="flex items-center justify-between gap-2"><b class="text-sm text-rose-300">Protokol Darurat K3 Cepat</b><span class="text-[10px] font-mono text-rose-200">KESELAMATAN LAB</span></div>
+            <p class="mt-2 text-xs text-rose-100/90">Pilih skenario kejadian tak terduga di laboratorium untuk menampilkan langkah penanganan cepat:</p>
+            <div class="emergency-actions mt-3">
+              <button onclick="showEmergency('spill')">Tumpahan / Kaca</button>
+              <button onclick="showEmergency('splash')">Percikan / Cedera</button>
+              <button onclick="showEmergency('smoke')">Asap / Evakuasi</button>
+            </div>
+            <div id="emergencyText" class="emergency-detail mt-3">Pilih salah satu skenario untuk menampilkan panduan singkat. Selalu ikuti SOP K3 kampus dan arahan petugas.</div>
+          </div>
+          <div class="rounded-3xl border border-slate-800 bg-slate-900 p-5">
+            <b class="text-sm">Ringkasan Sesi Saat Ini</b>
+            <div class="dashboard-summary mt-3">
+              <div class="rounded-xl border border-slate-800 bg-slate-950 p-3"><p class="text-[11px] text-slate-400">Status SOP</p><p id="sopStatus" class="mt-1 text-sm font-bold text-amber-300">Belum Divalidasi</p></div>
+              <div class="rounded-xl border border-slate-800 bg-slate-950 p-3"><p class="text-[11px] text-slate-400">Observasi</p><p id="visionStatus" class="mt-1 text-sm font-bold text-sky-300">Belum dimulai</p></div>
+              <div class="rounded-xl border border-slate-800 bg-slate-950 p-3"><p class="text-[11px] text-slate-400">Total Logbook</p><p id="logCount" class="mt-1 text-sm font-bold text-teal-300">0 Entri</p></div>
+              <div class="rounded-xl border border-slate-800 bg-slate-950 p-3"><p class="text-[11px] text-slate-400">Mode Data</p><p class="mt-1 text-sm font-bold text-sky-300">Lokal di Browser</p></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="guide" class="tab-view hidden">
+      <div class="rounded-3xl border border-slate-800 bg-slate-900 p-6">
+        <span class="text-xs font-bold text-teal-300">PANDUAN TEKNIK LABORATORIUM</span>
+        <h2 id="guideTitle" class="mt-1 text-2xl font-extrabold"></h2>
+        <div id="guideSteps" class="mt-5 grid gap-3 md:grid-cols-2"></div>
+      </div>
+    </section>
+
+    <section id="sop" class="tab-view hidden">
+      <div class="mx-auto max-w-3xl rounded-3xl border border-slate-800 bg-slate-900 p-6">
+        <span class="text-xs font-bold text-teal-300">VALIDASI SOP &amp; K3</span>
+        <h2 id="sopTitle" class="mt-1 text-2xl font-extrabold"></h2>
+        <div id="sopChecks" class="mt-5 space-y-2"></div>
+        <div class="mt-5 rounded-2xl border border-slate-800 bg-slate-950 p-4">
+          <label id="parameterLabel" class="text-xs font-semibold text-slate-300"></label>
+          <input id="parameterValue" type="number" step="0.1" value="25" oninput="checkSOP()" class="mt-2 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm font-bold text-white">
+          <p id="parameterStatus" class="mt-3 text-xs"></p>
+        </div>
+        <button onclick="confirmSOP()" class="mt-4 w-full rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 py-3 text-sm font-extrabold text-slate-950">Validasi SOP &amp; Lanjutkan</button>
+      </div>
+    </section>
+
+    <section id="vision" class="tab-view hidden">
+      <div class="vision-layout">
+        <div class="vision-panel">
+          <h2 id="visionTitle" class="vision-title">Salmonella Colony Counter</h2>
+          <div class="vision-preview-card">
+            <div class="vision-preview-wrap">
+              <video id="cameraPreview" class="camera-preview hidden" autoplay playsinline muted aria-label="Pratinjau kamera"></video>
+              <canvas id="previewCanvas" width="600" height="400" class="camera-preview"></canvas>
+              <div class="roi-circle" aria-hidden="true"><span>ROI: Ø 90mm PETRI</span></div>
+            </div>
+            <p class="vision-helper">Klik <b>Buka Kamera</b> untuk menyalakan lensa atau mode pratinjau kamera, lalu klik <b>Jepret &amp; Pindai</b>.</p>
+            <div class="density-options" role="group" aria-label="Kerapatan koloni">
+              <button type="button" class="density-pill" data-density="low" onclick="selectDensity('low')">Rendah (15)</button>
+              <button type="button" class="density-pill active" data-density="medium" onclick="selectDensity('medium')">Sedang (36)</button>
+              <button type="button" class="density-pill" data-density="high" onclick="selectDensity('high')">Padat (85)</button>
+            </div>
+          </div>
+          <div class="threshold-panel">
+            <div class="threshold-heading"><b>Ambang Sensitivitas Deteksi Piksel</b><span id="thresholdValue">50%</span></div>
+            <input id="thresholdRange" type="range" min="0" max="100" value="50" aria-label="Ambang sensitivitas deteksi piksel" oninput="updateThreshold(this.value)">
+            <div class="vision-actions">
+              <button type="button" class="vision-action-auto" onclick="autoDetectColonies()">Auto</button>
+              <button type="button" onclick="adjustColonyCount(1)">＋ Tambah</button>
+              <button type="button" onclick="adjustColonyCount(-1)">－ Hapus</button>
+              <button id="pointModeButton" type="button" onclick="togglePointMode()">Titik</button>
+            </div>
+          </div>
+          <div class="camera-controls vision-camera-controls">
+            <button class="camera-open" type="button" onclick="startCamera()"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h-4l-2 3H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>Buka Kamera</button>
+            <button id="captureCameraButton" class="camera-capture hidden" type="button" onclick="captureCameraFrame()">Jepret &amp; Pindai</button>
+            <button id="stopCameraButton" class="camera-close hidden" type="button" onclick="stopCamera()">Tutup Kamera</button>
+            <label class="camera-upload">Unggah Foto<input id="photoInput" type="file" accept="image/*" class="hidden"></label>
+            <button class="camera-scan" type="button" onclick="runObservation()">Eksekusi Scan Citra</button>
+          </div>
+          <p id="cameraStatus" role="status" aria-live="polite"></p>
+        </div>
+        <div class="vision-panel vision-results">
+          <div class="colony-result-card">
+            <div><p>KOLONI TERDETEKSI</p><span>Ketuk kanvas untuk koreksi manual</span></div>
+            <div class="colony-result-value"><b id="colonyCount">36</b><span>CFU</span></div>
+          </div>
+          <div class="vision-warning"><b>Alat bantu pengamatan, bukan pengganti dosen/laboran.</b> Hasil analisis citra bersifat heuristik dan wajib diverifikasi secara manual; jangan dipakai untuk keputusan yang berisiko. Ikuti SDS bahan dan SOP K3 laboratorium kampus.</div>
+          <div class="accuracy-panel">
+            <div class="accuracy-heading"><b>Uji Akurasi (Aplikasi vs Manual)</b><span id="accuracyBadge">Akurasi: —</span></div>
+            <label for="manualValue">Nilai Referensi Manual (CFU)</label>
+            <div class="accuracy-input-row">
+              <input id="manualValue" type="number" min="0" step="1" placeholder="Masukkan hasil manual" oninput="updateVisionMetrics()">
+              <p>Error: <b id="accuracyError">—</b><br>Selisih: <b id="accuracyDifference">—</b></p>
+            </div>
+          </div>
+          <label class="vision-field-label" for="sampleCode">Kode Sampel</label>
+          <input id="sampleCode" class="vision-field" value="SMP-SALMONELLA-01">
+          <div class="vision-field-grid">
+            <div><label class="vision-field-label" for="dilutionFactor">Faktor Pengenceran</label><select id="dilutionFactor" class="vision-field" onchange="updateVisionMetrics()"><option value="10">10⁻¹ (10x)</option><option value="100">10⁻² (100x)</option><option value="1000">10⁻³ (1.000x)</option><option value="10000">10⁻⁴ (10.000x)</option></select></div>
+            <div><label class="vision-field-label" for="platedVolume">Volume Plated</label><select id="platedVolume" class="vision-field" onchange="updateVisionMetrics()"><option value="0.1">100 µL (0.1 mL)</option><option value="0.05">50 µL (0.05 mL)</option><option value="1">1 mL</option></select></div>
+          </div>
+          <div class="concentration-card"><b>Konsentrasi (CFU/mL): <span id="resultValue">—</span></b><p>CFU/mL = (Koloni × Faktor Pengenceran) ÷ Volume (mL)</p></div>
+          <label class="vision-field-label" for="observationNote">Catatan Observasi Praktikum</label>
+          <textarea id="observationNote" class="vision-field" rows="3" placeholder="Catatan kondisi sampel, suhu, atau pengamatan..."></textarea>
+          <button onclick="saveLog()" class="vision-save-button">Simpan ke Logbook Digital</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="logbook" class="tab-view hidden">
+      <div class="rounded-3xl border border-slate-800 bg-slate-900 p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div><span class="text-xs font-bold text-teal-300">REKAP PRAKTIKUM</span><h2 class="mt-1 text-2xl font-extrabold">Logbook Digital</h2><p id="logbookOwner" class="logbook-owner">Logbook pribadi akan tampil setelah praktikan masuk.</p></div>
+          <div class="flex gap-2"><button onclick="clearLogs()" class="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2.5 text-xs font-bold text-rose-300">Hapus Semua</button><button onclick="downloadCSV()" class="rounded-xl bg-teal-400 px-3 py-2.5 text-xs font-extrabold text-slate-950">Unduh CSV</button></div>
+        </div>
+        <div class="mt-5 overflow-x-auto rounded-2xl border border-slate-800">
+          <table class="w-full text-left text-xs"><thead class="bg-slate-950 text-slate-400"><tr><th class="p-3">Waktu</th><th class="p-3">Mata Praktikum</th><th class="p-3">Sampel</th><th class="p-3">Hasil &amp; Catatan</th><th class="p-3">Aksi</th></tr></thead><tbody id="logRows"></tbody></table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const COURSES = {
+      mikrobiologi:{name:'Teknik Mikrobiologi & Koloni',title:'Isolasi & Hitung Koloni',desc:'Validasi suhu, isolasi mikroba, hitung koloni, dan kalkulasi CFU/mL.',checks:['Tangan dan meja kerja telah disterilkan','Cawan berlabel jelas'],param:'Suhu Inkubator (°C)',min:35,max:37,value:36.5,vision:'Salmonella Colony Counter',emergency:'Tumpahan kultur: amati dari jauh, laporkan kepada laboran, dan ikuti SDS serta SOP dekontaminasi kampus.',steps:['Sterilisasi meja dan alat','Inokulasi sesuai teknik aseptik','Inkubasi pada suhu target','Hitung koloni dan catat CFU/mL']},
+      kimia:{name:'Kimia Analitik',title:'Titrasi & Pengukuran pH',desc:'Kalibrasi pH meter, standarisasi NaOH, dan penentuan titik akhir titrasi.',checks:['APD lengkap digunakan','Buret bebas gelembung'],param:'Kalibrasi Buffer pH',min:6.95,max:7.05,value:7,vision:'Detektor Titik Akhir Titrasi',emergency:'Percikan asam/basa: bilas area mata atau kulit dengan air mengalir minimal 15 menit dan hubungi petugas K3.',steps:['Cek APD dan SDS reagen','Kalibrasi buret dan pH meter','Titrasi hingga titik akhir','Hitung konsentrasi']},
+      fisika:{name:'Fisika & Volume',title:'Meniskus & Suhu',desc:'Pembacaan skala, meniskus, termometer, dan volume cairan.',checks:['Gelas ukur pada permukaan datar','Pembacaan sejajar mata'],param:'Suhu Media (°C)',min:20,max:28,value:25,vision:'Scanner Meniskus Volume',emergency:'Alat panas atau pecah: matikan sumber bila aman, jaga jarak, dan jangan ambil pecahan dengan tangan kosong.',steps:['Cek alat dan permukaan datar','Baca skala sejajar mata','Kalibrasi titik skala','Catat volume']},
+      biologi:{name:'Biologi & Klorofil',title:'Kromatografi & Spektrofotometri',desc:'Observasi pita pigmen, jarak rambat, dan nilai Rf.',checks:['Totolan pigmen di atas permukaan eluen','Kuvet dan blanko sudah siap'],param:'Suhu Ruang (°C)',min:20,max:27,value:24.5,vision:'Scanner Pita Kromatografi',emergency:'Pelarut mudah menguap: jauhkan dari api, gunakan ruang berventilasi, dan ikuti SDS pelarut.',steps:['Siapkan titik awal','Kembangkan kromatogram','Amati front pelarut','Hitung Rf']},
+      bab1:{name:'Pengenalan Alat & Bahan',title:'Karakter Bahan & Alat Gelas',desc:'Identifikasi alat, simbol bahaya, MSDS, dan pembacaan skala.',checks:['Label dan MSDS diperiksa','Waterpas neraca di tengah'],param:'Suhu Ruang (°C)',min:20,max:28,value:24,vision:'Scanner Alat & Skala',emergency:'Baca SDS dan simbol bahaya sebelum memindahkan atau mencampur bahan kimia.',steps:['Identifikasi alat','Periksa MSDS bahan','Kalibrasi neraca','Baca skala']},
+      bab2:{name:'Pembuatan Larutan',title:'Padatan, Pekat & Pengenceran',desc:'Perhitungan massa, pengenceran larutan, dan pemenuhan tanda batas labu ukur.',checks:['Menggunakan bola hisap','Asam pekat ditangani di lemari asam'],param:'Suhu Ruang (°C)',min:20,max:28,value:25,vision:'Scanner Meniskus Labu Ukur',emergency:'Tumpahan asam/basa: gunakan spill kit sesuai SDS dan jangan mencampur bahan penanganan tanpa arahan.',steps:['Hitung massa atau volume','Larutkan secara bertahap','Pindahkan ke labu takar','Genapkan tanda batas']},
+      bab3:{name:'Ciri Reaksi & Redoks',title:'Perubahan Warna & Biloks',desc:'Amati perubahan warna, endapan, gas, suhu, serta reaksi redoks.',checks:['Tabung reaksi bersih dan aman','Pipet tetes tidak tertukar'],param:'Suhu Lingkungan (°C)',min:20,max:30,value:26,vision:'Scanner Perubahan Reaksi',emergency:'Jangan arahkan mulut tabung ke tubuh saat dipanaskan; berhenti bila terjadi gas berlebih atau uap tajam.',steps:['Siapkan tabung reaksi','Tambah reagen bertahap','Amati perubahan','Catat pengamatan']},
+      bab4:{name:'Asam, Basa & Penyangga',title:'pH & Ketahanan Penyangga',desc:'Uji lakmus, indikator, pH meter, dan ketahanan larutan penyangga.',checks:['Elektroda dibilas dengan akuades','Larutan penyangga homogen'],param:'Kalibrasi Buffer pH',min:6.95,max:7.05,value:7,vision:'Scanner Indikator pH',emergency:'Bilas percikan pada mata atau kulit selama minimal 15 menit dan laporkan.',steps:['Kalibrasi pH meter','Uji indikator','Buat larutan penyangga','Uji ketahanan pH']},
+      bab5:{name:'Titrasi HCl',title:'Titik Akhir Asam-Basa',desc:'Standarisasi NaOH dan penentuan konsentrasi HCl.',checks:['Buret bebas gelembung','Keran tidak bocor'],param:'Suhu Ruang (°C)',min:20,max:28,value:25,vision:'Detektor Titik Akhir Pink',emergency:'Bila terkena larutan, bilas dengan air; gunakan keselamatan mata dan hindari aspirasi cairan.',steps:['Bilas dan isi buret','Standarisasi NaOH','Titrasi HCl dengan PP','Hitung normalitas']},
+      bab6:{name:'Esterifikasi & Organik',title:'Ester, Hidrolisis & Ikatan Rangkap',desc:'Uji reaksi ester, Benedict, iod, bromin, dan KMnO4.',checks:['Hindari api terbuka','Uji dilakukan di lokasi aman'],param:'Suhu Penangas (°C)',min:20,max:30,value:25.5,vision:'Scanner Hasil Uji Organik',emergency:'Pelarut mudah terbakar dan reagen berbahaya harus digunakan di lemari asam; bila asap menyebar, evakuasi.',steps:['Siapkan reaksi organik','Panaskan dengan penangas','Amati perubahan','Catat hasil positif']},
+      hewan:{name:'Praktikum Hewan',title:'Bedah Hewan — Katak & Mencit',desc:'Pembelajaran anatomi komparatif dengan identifikasi organ, orientasi tubuh, dan pencatatan morfologi secara etis.',checks:['Prosedur telah disetujui etika hewan coba','APD dan alat bedah tajam telah dipahami'],param:'Suhu Ruang Praktikum (°C)',min:20,max:28,value:24,vision:'Observasi Anatomi Hewan',emergency:'Cedera sayatan: lepaskan alat tajam, tekan luka bila perlu, dan hubungi petugas K3. Ikuti SOP biologik dan etik institusi.',steps:['Konfirmasi metode anestesi/eutanasia dan etika','Tentukan dorsal, ventral, anterior, dan posterior','Bedah katak: identifikasi jantung, hati, paru, ginjal, usus, dan organ reproduksi','Bedah mencit: identifikasi rongga dada, diafragma, organ visceral, dan organ reproduksi','Bandingkan anatomi, catat morfologi, foto/skema berlabel, dan buang limbah sesuai SOP']}
+    };
+
+    let state={course:'mikrobiologi',sop:false,logs:[],processed:false,photo:null,cameraStream:null,colonyCount:36,pointMode:false,density:'medium',nim:'',name:''};
+    const $=id=>document.getElementById(id);
+    const normalizeName=value=>String(value||'').trim().replace(/\s+/g,' ').toUpperCase();
+    const roster={'240341689124':'SEPYANO NUGROHO'};
+    function openLogin(){
+      $('loginError').textContent='';
+      $('loginNim').value=state.nim||'';
+      $('loginName').value=state.name||'';
+      $('loginOverlay').classList.remove('hidden');
+    }
+    $('loginForm').addEventListener('submit',event=>{
+      event.preventDefault();
+      const nim=$('loginNim').value.trim(),name=normalizeName($('loginName').value);
+      if(!/^\d{8,15}$/.test(nim)){ $('loginError').textContent='NIM harus berupa angka dengan panjang 8–15 digit.';return }
+      const words=name.split(' ');
+      if(words.length<2||!words.every(word=>/^[A-Z][A-Z.'’\-]*$/.test(word))){
+        $('loginError').textContent='Masukkan nama lengkap (minimal dua kata).';return;
+      }
+      if(roster[nim]&&roster[nim]!==name){$('loginError').textContent='Nama tidak sesuai dengan NIM pada daftar demo.';return}
+      state.nim=nim;state.name=name;
+      try{state.logs=JSON.parse(localStorage.getItem(`simlab-pkm-pi-${nim}`)||'[]')}catch(error){state.logs=[]}
+      $('userLabel').textContent=`${name} • ${nim}`;
+      $('logbookOwner').textContent=`Logbook pribadi untuk ${name} (${nim}) · tersimpan lokal di perangkat ini.`;
+      $('dashboardName').textContent=name;
+      updateDashboardProgress();
+      $('loginOverlay').classList.add('hidden');
+      renderLogs();
+    });
+
+    function showTab(tab){
+      if(tab!=='vision')stopCamera(false);
+      document.querySelectorAll('.tab-view').forEach(v=>v.classList.add('hidden'));
+      $(tab).classList.remove('hidden');
+      document.querySelectorAll('.header-nav-btn').forEach(b=>{
+        b.classList.remove('active');
+        b.removeAttribute('aria-current');
+      });
+      const active=[...document.querySelectorAll('.header-nav-btn')].find(b=>b.dataset.tab===tab);
+      if(active){active.classList.add('active');active.setAttribute('aria-current','page')}
+    }
+    document.querySelectorAll('.header-nav-btn').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+    function applyCourse(key){
+      stopCamera(false);state.photo=null;state.course=key;state.sop=false;state.processed=false;
+      const c=COURSES[key];
+      $('courseSelect').value=key;
+      $('dashCourseSelect').innerHTML=$('courseSelect').innerHTML;
+      $('dashCourseSelect').value=key;
+      $('courseBadge').textContent=c.title;
+      $('topCourseBadge').textContent='Bidang: '+c.name;
+      $('dashboardDesc').textContent=c.desc;
+      $('workflowText').textContent=c.steps.slice(0,4).map((step,index)=>`${index+1}. ${step}`).join('  →  ');
+      $('emergencyText').textContent=c.emergency;$('guideTitle').textContent=c.title;
+      $('guideSteps').innerHTML=c.steps.map((s,i)=>`<article class="rounded-2xl border border-slate-800 bg-slate-950 p-4"><span class="text-xs font-bold text-teal-300">LANGKAH ${i+1}</span><p class="mt-2 text-sm leading-6 text-slate-300">${s}</p></article>`).join('');
+      $('sopTitle').textContent='Validasi SOP — '+c.title;$('parameterLabel').textContent=c.param;$('parameterValue').value=c.value;
+      $('sopChecks').innerHTML=c.checks.map((x,i)=>`<label class="flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-950 p-3 text-xs"><input type="checkbox" class="sop-check mt-0.5 accent-teal-500" id="chk${i}"><span>${x}</span></label>`).join('');
+      $('sopStatus').textContent='Belum Divalidasi';$('sopStatus').className='mt-1 text-sm font-bold text-amber-300';
+      $('visionTitle').textContent=c.vision;$('sampleCode').value=key==='mikrobiologi'?'SMP-SALMONELLA-01':(key==='hewan'?'HEWAN-':'SMP-')+key.toUpperCase()+'-01';
+      $('resultValue').textContent='—';$('visionStatus').textContent='Belum dimulai';resetCanvas();checkSOP();updateDashboardProgress();
+    }
+    function updateDashboardProgress(){
+      $('stepLogin').classList.toggle('done',!!state.nim);
+      $('stepLogin').textContent=state.nim?'1. Sesi Aktif ✓':'1. Sesi Praktikan';
+      $('stepSop').classList.toggle('done',state.sop);
+      $('stepSop').textContent=state.sop?'2. SOP Tervalidasi ✓':'2. SOP Belum Divalidasi';
+      $('stepVision').classList.toggle('done',state.processed);
+      $('stepVision').textContent=state.processed?'3. Computer Vision Selesai ✓':'3. Computer Vision Siap';
+    }
+    function showEmergency(type){
+      const guidance={
+        spill:'Beri tahu orang sekitar dan dosen/laboran. Jangan sentuh pecahan kaca dengan tangan kosong. Tumpahan besar atau bahan berbahaya: jauhi area dan tunggu petugas; ikuti SDS dan SOP kampus.',
+        splash:'Mata atau kulit terkena bahan: segera bilas dengan air mengalir minimal 15 menit. Lepas pakaian terkontaminasi bila aman, lalu hubungi petugas K3 dan cari pertolongan medis.',
+        smoke:'Bunyikan peringatan dan beri tahu pengawas. Jika asap menyebar, evakuasi lewat jalur aman. Jangan gunakan air pada kebakaran listrik atau pelarut; gunakan APAR hanya jika terlatih dan aman.'
+      };
+      $('emergencyText').textContent=(guidance[type]||'Hubungi petugas K3 kampus.')+' Ikuti SOP setempat dan arahan petugas.';
+    }
+    function checkSOP(){
+      const c=COURSES[state.course],v=parseFloat($('parameterValue').value);
+      const ok=!isNaN(v)&&v>=c.min&&v<=c.max;
+      $('parameterStatus').textContent=ok?`✓ Nilai berada dalam rentang standar ${c.min} – ${c.max}.`:`⚠ Nilai di luar rentang standar ${c.min} – ${c.max}.`;
+      $('parameterStatus').className='mt-3 text-xs '+(ok?'text-emerald-300':'text-rose-300');
+      return ok;
+    }
+    function confirmSOP(){
+      const checks=[...document.querySelectorAll('.sop-check')];
+      if(!checks.every(x=>x.checked)){alert('Centang seluruh poin SOP dan keselamatan.');return}
+      if(!checkSOP()){alert('Sesuaikan nilai parameter agar berada dalam rentang standar.');return}
+      state.sop=true;$('sopStatus').textContent='Tervalidasi';$('sopStatus').className='mt-1 text-sm font-bold text-emerald-300';updateDashboardProgress();showTab('vision');
+    }
+
+    function resetCanvas(){
+      const canvas=$('previewCanvas'),ctx=canvas.getContext('2d');
+      ctx.fillStyle='#020617';ctx.fillRect(0,0,canvas.width,canvas.height);
+      state.colonyCount=state.course==='mikrobiologi'?36:0;
+      state.pointMode=false;
+      $('pointModeButton').classList.remove('active');
+      if(state.course==='mikrobiologi')drawPetri(state.colonyCount);
+      else{ctx.fillStyle='#475569';ctx.font='14px Inter';ctx.textAlign='center';ctx.fillText('Buka kamera atau unggah foto untuk memulai observasi',300,canvas.height/2)}
+      updateVisionMetrics();
+    }
+    function drawPetri(count){
+      const canvas=$('previewCanvas'),ctx=canvas.getContext('2d'),cx=canvas.width/2,cy=canvas.height/2,radius=135;
+      const plate=ctx.createRadialGradient(cx,cy,8,cx,cy,radius);
+      plate.addColorStop(0,'#e5b83f');plate.addColorStop(.7,'#ad6727');plate.addColorStop(1,'#71391f');
+      ctx.beginPath();ctx.arc(cx,cy,radius,0,Math.PI*2);ctx.fillStyle=plate;ctx.fill();
+      ctx.lineWidth=3;ctx.strokeStyle='#4b2618';ctx.stroke();
+      let seed=1847+count;
+      const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+      const points=[];let attempts=0;
+      while(points.length<count&&attempts<count*40){
+        attempts++;
+        const angle=random()*Math.PI*2,distance=Math.sqrt(random())*(radius-25),x=cx+Math.cos(angle)*distance,y=cy+Math.sin(angle)*distance;
+        if(points.every(point=>Math.hypot(point.x-x,point.y-y)>11))points.push({x,y,size:3+random()*2});
+      }
+      for(const point of points){
+        ctx.beginPath();ctx.arc(point.x,point.y,point.size,0,Math.PI*2);ctx.fillStyle='#17120d';ctx.fill();
+      }
+    }
+    function cameraErrorMessage(error){
+      const messages={
+        NotAllowedError:'Izin kamera ditolak. Izinkan akses kamera di pengaturan browser lalu coba lagi.',
+        NotFoundError:'Kamera tidak ditemukan pada perangkat ini.',
+        NotReadableError:'Kamera sedang digunakan aplikasi lain atau tidak dapat dibuka.',
+        OverconstrainedError:'Kamera tidak mendukung konfigurasi yang diminta.'
+      };
+      return messages[error.name]||`Kamera gagal dibuka: ${error.message||'terjadi kesalahan yang tidak diketahui.'}`;
+    }
+    async function startCamera(){
+      const status=$('cameraStatus');
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+        status.textContent='Akses kamera tidak tersedia. Buka aplikasi melalui HTTPS dan gunakan browser yang mendukung kamera.';
+        return;
+      }
+      stopCamera(false);
+      try{
+        const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+        state.cameraStream=stream;
+        const video=$('cameraPreview');
+        video.srcObject=stream;
+        video.classList.remove('hidden');
+        $('previewCanvas').classList.add('hidden');
+        await video.play();
+        state.photo='live';state.colonyCount=0;updateVisionMetrics();
+        $('captureCameraButton').classList.remove('hidden');
+        $('stopCameraButton').classList.remove('hidden');
+        status.textContent='Kamera aktif. Arahkan ke objek, lalu pilih Ambil Foto.';
+      }catch(error){
+        stopCamera(false);
+        status.textContent=cameraErrorMessage(error);
+      }
+    }
+    function stopCamera(showStatus=true){
+      const abandonedLiveFeed=state.photo==='live';
+      if(state.cameraStream){
+        state.cameraStream.getTracks().forEach(track=>track.stop());
+        state.cameraStream=null;
+      }
+      const video=$('cameraPreview');
+      if(video){
+        video.pause();
+        video.srcObject=null;
+        video.classList.add('hidden');
+        $('previewCanvas').classList.remove('hidden');
+        $('captureCameraButton').classList.add('hidden');
+        $('stopCameraButton').classList.add('hidden');
+        if(abandonedLiveFeed){state.photo=null;resetCanvas()}
+        if(showStatus)$('cameraStatus').textContent='Kamera ditutup.';
+      }
+    }
+    function captureCameraFrame(){
+      const video=$('cameraPreview'),canvas=$('previewCanvas');
+      if(!state.cameraStream||!video.videoWidth||!video.videoHeight){
+        $('cameraStatus').textContent='Kamera belum siap. Tunggu pratinjau muncul, lalu coba lagi.';
+        return;
+      }
+      const ctx=canvas.getContext('2d'),scale=Math.min(canvas.width/video.videoWidth,canvas.height/video.videoHeight);
+      const width=video.videoWidth*scale,height=video.videoHeight*scale;
+      ctx.fillStyle='#0f172a';ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(video,(canvas.width-width)/2,(canvas.height-height)/2,width,height);
+      state.photo='camera';state.colonyCount=0;state.processed=false;updateVisionMetrics();
+      stopCamera(false);
+      $('cameraStatus').textContent='Foto berhasil diambil dan siap dianalisis.';
+    }
+    function selectDensity(level){
+      const values={low:{count:15,threshold:25},medium:{count:36,threshold:50},high:{count:85,threshold:75}};
+      const setting=values[level];
+      if(!setting)return;
+      state.density=level;
+      $('thresholdRange').value=setting.threshold;
+      $('thresholdValue').textContent=setting.threshold+'%';
+      document.querySelectorAll('.density-pill').forEach(button=>button.classList.toggle('active',button.dataset.density===level));
+      if(state.photo)autoDetectColonies();
+      else{state.colonyCount=setting.count;state.processed=false;drawPetri(setting.count);updateVisionMetrics()}
+    }
+    function updateThreshold(value){
+      $('thresholdValue').textContent=value+'%';
+      if(state.photo&&state.photo!=='live')autoDetectColonies();
+    }
+    function adjustColonyCount(amount){
+      state.colonyCount=Math.max(0,state.colonyCount+amount);state.processed=false;updateVisionMetrics();
+    }
+    function togglePointMode(){
+      state.pointMode=!state.pointMode;
+      $('pointModeButton').classList.toggle('active',state.pointMode);
+      $('cameraStatus').textContent=state.pointMode?'Mode titik aktif. Ketuk kanvas untuk menambah hitungan manual.':'Mode titik dinonaktifkan.';
+    }
+    $('previewCanvas').addEventListener('click',event=>{
+      if(!state.pointMode)return;
+      const canvas=$('previewCanvas'),rect=canvas.getBoundingClientRect();
+      const x=(event.clientX-rect.left)*canvas.width/rect.width,y=(event.clientY-rect.top)*canvas.height/rect.height;
+      const ctx=canvas.getContext('2d');
+      ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.strokeStyle='#5eead4';ctx.lineWidth=2;ctx.stroke();
+      state.colonyCount++;state.processed=false;updateVisionMetrics();
+    });
+    function autoDetectColonies(){
+      if(!state.photo&&state.course!=='mikrobiologi'){
+        state.colonyCount=0;
+        $('cameraStatus').textContent='Ambil foto atau unggah citra sampel terlebih dahulu.';
+        updateVisionMetrics();return;
+      }
+      if(!state.photo){
+        const presetCounts={low:15,medium:36,high:85};
+        state.colonyCount=presetCounts[state.density]||36;state.processed=false;updateVisionMetrics();
+        $('cameraStatus').textContent='Pratinjau ilustrasi aktif. Gunakan kamera atau unggah foto untuk menghitung sampel.';
+        return;
+      }
+      const canvas=$('previewCanvas'),ctx=canvas.getContext('2d'),image=ctx.getImageData(0,0,canvas.width,canvas.height),pixels=image.data;
+      const visited=new Uint8Array(canvas.width*canvas.height),stack=[],threshold=30+Number($('thresholdRange').value)*1.6;
+      const cx=canvas.width/2,cy=canvas.height/2,radius=Math.min(canvas.width,canvas.height)*.46,radius2=radius*radius;
+      const isDark=index=>{
+        const x=index%canvas.width,y=Math.floor(index/canvas.width),offset=index*4;
+        if((x-cx)*(x-cx)+(y-cy)*(y-cy)>radius2)return false;
+        return (pixels[offset]*0.299+pixels[offset+1]*0.587+pixels[offset+2]*0.114)<threshold;
+      };
+      let components=0;
+      for(let y=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++){
+        const start=y*canvas.width+x;
+        if(visited[start]||!isDark(start))continue;
+        visited[start]=1;stack.length=0;stack.push(start);
+        let area=0;
+        while(stack.length){
+          const index=stack.pop();area++;
+          const px=index%canvas.width,py=Math.floor(index/canvas.width);
+          for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+            if(!dx&&!dy)continue;
+            const nx=px+dx,ny=py+dy;
+            if(nx<0||nx>=canvas.width||ny<0||ny>=canvas.height)continue;
+            const next=ny*canvas.width+nx;
+            if(!visited[next]&&isDark(next)){visited[next]=1;stack.push(next)}
+          }
+        }
+        if(area>=8&&area<=1200)components++;
+      }
+      state.colonyCount=components;state.processed=false;updateVisionMetrics();
+      $('cameraStatus').textContent=`Pemindaian heuristik selesai: ${components} objek terdeteksi. Periksa dan koreksi hasil secara manual.`;
+    }
+    function updateVisionMetrics(){
+      $('colonyCount').textContent=Number.isFinite(state.colonyCount)?state.colonyCount:'—';
+      const reference=parseFloat($('manualValue').value);
+      if(state.processed){
+        const dilution=parseFloat($('dilutionFactor').value),volume=parseFloat($('platedVolume').value);
+        const concentration=Number.isFinite(state.colonyCount)&&volume>0?state.colonyCount*dilution/volume:null;
+        $('resultValue').textContent=concentration===null?'—':`${new Intl.NumberFormat('id-ID',{maximumFractionDigits:0}).format(concentration)} CFU/mL`;
+      }else $('resultValue').textContent='—';
+      if(state.processed&&Number.isFinite(reference)&&reference>=0){
+        const difference=Math.abs(state.colonyCount-reference),error=reference===0?(difference===0?0:100):difference/reference*100;
+        $('accuracyBadge').textContent=`Akurasi: ${Math.max(0,100-error).toFixed(1)}%`;
+        $('accuracyError').textContent=`${error.toFixed(1)}%`;
+        $('accuracyDifference').textContent=new Intl.NumberFormat('id-ID',{maximumFractionDigits:1}).format(difference);
+      }else{
+        $('accuracyBadge').textContent='Akurasi: —';$('accuracyError').textContent='—';$('accuracyDifference').textContent='—';
+      }
+    }
+    window.addEventListener('beforeunload',()=>stopCamera(false));
+    $('photoInput').onchange=e=>{
+      const f=e.target.files[0];if(!f)return;
+      stopCamera(false);
+      const img=new Image();state.photo=img;state.colonyCount=0;state.processed=false;updateVisionMetrics();
+      const imageUrl=URL.createObjectURL(f);
+      img.onload=()=>{const c=$('previewCanvas'),ctx=c.getContext('2d'),s=Math.min(c.width/img.width,c.height/img.height),w=img.width*s,h=img.height*s;ctx.fillStyle='#0f172a';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,(c.width-w)/2,(c.height-h)/2,w,h);URL.revokeObjectURL(imageUrl);$('cameraStatus').textContent='Foto berhasil dimuat.'};
+      img.onerror=()=>{URL.revokeObjectURL(imageUrl);state.photo=null;$('cameraStatus').textContent='Foto tidak dapat dibuka. Pilih berkas gambar yang valid.'};
+      img.src=imageUrl;
+    };
+    function runObservation(){
+      if(state.cameraStream){$('cameraStatus').textContent='Jepret foto terlebih dahulu sebelum menjalankan pemindaian.';return}
+      autoDetectColonies();state.processed=true;
+      $('visionStatus').textContent=state.photo?'Foto diproses':'Simulasi diproses';updateVisionMetrics();updateDashboardProgress();
+    }
+    function resetObservation(){stopCamera(false);state.processed=false;state.photo=null;state.density='medium';$('photoInput').value='';$('manualValue').value='';$('observationNote').value='';$('thresholdRange').value=50;document.querySelectorAll('.density-pill').forEach(button=>button.classList.toggle('active',button.dataset.density==='medium'));$('cameraStatus').textContent='';$('visionStatus').textContent='Belum dimulai';resetCanvas();updateDashboardProgress()}
+    function saveLog(){
+      if(!state.processed){alert('Lakukan observasi terlebih dahulu.');return}
+      const c=COURSES[state.course],manual=parseFloat($('manualValue').value);
+      state.logs.unshift({time:new Date().toLocaleString('id-ID'),student:`${state.name} (${state.nim})`,course:c.name,sample:$('sampleCode').value.trim()||'SMP-01',result:$('resultValue').textContent,note:$('observationNote').value.trim()||'Tidak ada catatan',manual:isNaN(manual)?null:manual});
+      localStorage.setItem(`simlab-pkm-pi-${state.nim}`,JSON.stringify(state.logs));renderLogs();showTab('logbook');
+    }
+    function renderLogs(){
+      $('logCount').textContent=state.logs.length+' Entri';
+      $('logRows').innerHTML=state.logs.length?state.logs.map((r,i)=>`<tr class="border-t border-slate-800"><td class="p-3 text-slate-400">${r.time}<p class="mt-1">${r.student||''}</p></td><td class="p-3 font-semibold text-teal-300">${r.course}</td><td class="p-3 font-mono">${r.sample}</td><td class="p-3"><b class="text-emerald-300">${r.result}</b><p class="mt-1 text-slate-400">${r.note}</p></td><td class="p-3"><button onclick="deleteLog(${i})" class="text-rose-300">Hapus</button></td></tr>`).join(''):'<tr><td colspan="5" class="p-6 text-center text-slate-400">Belum ada entri logbook.</td></tr>';
+    }
+    function deleteLog(i){state.logs.splice(i,1);localStorage.setItem(`simlab-pkm-pi-${state.nim}`,JSON.stringify(state.logs));renderLogs()}
+    function clearLogs(){if(!state.logs.length||!confirm('Hapus seluruh logbook?'))return;state.logs=[];localStorage.setItem(`simlab-pkm-pi-${state.nim}`,'[]');renderLogs()}
+    function downloadCSV(){
+      const rows=[['Waktu','Mata Praktikum','Sampel','Hasil','Catatan'],...state.logs.map(r=>[r.time,r.course,r.sample,r.result,r.note])];
+      const csv=rows.map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`SIMLAB_PKM-PI-${state.nim}.csv`;a.click();URL.revokeObjectURL(a.href);
+    }
+    applyCourse('mikrobiologi');renderLogs();showTab('dashboard');
+  </script>
+</body>
+</html>
