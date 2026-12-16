@@ -122,7 +122,7 @@
     .header-controls .account-button svg{width:19px;height:19px}
     .logbook-owner{margin-top:8px;color:#94a3b8;font-size:12px}
     @media(max-width:1100px){.app-header-inner{grid-template-columns:minmax(0,1fr) auto}.header-nav{grid-column:1/-1;grid-row:2;justify-self:center;max-width:100%;overflow-x:auto}.header-controls{grid-column:2;grid-row:1}}
-    @media(max-width:639px){.header-nav-btn{padding:10px 12px;font-size:12px}.app-header-inner{gap:10px}.brand-title{flex-wrap:wrap}.header-controls select{max-width:150px!important}.dashboard-main-grid>div:first-child,.dashboard-main-grid aside>div{padding:20px}#dashboard .text-3xl{font-size:30px}#dashboard #dashboardDesc{font-size:16px}.prototype-notice{font-size:14px}}
+    @media(max-width:639px){.header-nav-btn{padding:10px 12px;font-size:12px}.app-header-inner{gap:10px}.brand-title{flex-wrap:wrap}.header-controls select{max-width:150px!important}.dashboard-main-grid>div:first-child,.dashboard-main-grid aside>div{padding:20px}#dashboard .text-3xl{font-size:30px}#dashboard #dashboardDesc{font-size:16px}.app-notice{font-size:14px}}
     .dashboard-main-grid{display:grid;grid-template-columns:1fr;gap:28px}
     .dashboard-main-grid>div:first-child{padding:32px}
     .dashboard-main-grid aside>div{padding:28px}
@@ -136,7 +136,7 @@
     .emergency-detail{border:1px solid rgba(244,63,94,.2);border-radius:14px;background:#020617;padding:18px;font-size:15px;line-height:1.6;color:#ffe4e6}
     .stepper{padding:16px 22px;margin-bottom:32px}
     .step-pill{padding:8px 14px;font-size:14px}
-    .prototype-notice{margin-bottom:32px;font-size:16px;line-height:1.75}
+    .app-notice{margin-bottom:32px;font-size:16px;line-height:1.75}
     #dashboard .text-3xl{font-size:40px;line-height:1.2}
     #dashboard #dashboardDesc{font-size:19px;line-height:1.55}
     #dashboard .dashboard-main-grid .text-xs{font-size:15px}
@@ -222,8 +222,8 @@
         </div>
         <span id="topCourseBadge" class="text-xs font-mono text-teal-300"></span>
       </div>
-      <div class="prototype-notice mb-5 rounded-2xl border border-amber-400/50 bg-amber-400/10 p-4 text-xs leading-6 text-amber-100">
-        <b>Batas kemampuan prototipe:</b> analisis citra memakai computer vision berbasis aturan dan pengolahan piksel JavaScript yang berjalan di perangkat, bukan model pembelajaran mesin yang telah divalidasi. Hasil wajib diperiksa secara manual dan oleh dosen atau laboran. Akun belum terhubung ke SIAKAD; logbook tersimpan lokal di browser perangkat.
+      <div class="app-notice mb-5 rounded-2xl border border-amber-400/50 bg-amber-400/10 p-4 text-xs leading-6 text-amber-100">
+        <b>Tentang aplikasi SIMLAB:</b> aplikasi ini menjalankan computer vision berbasis aturan dan pengolahan piksel JavaScript langsung di perangkat, bukan model pembelajaran mesin yang telah divalidasi. Hasil analisis perlu diperiksa secara manual bersama dosen atau laboran. Login belum terhubung ke SIAKAD; logbook setiap praktikan tersimpan lokal di browser perangkat.
       </div>
       <div class="dashboard-main-grid">
         <div class="rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-900 to-teal-950/30 p-6">
